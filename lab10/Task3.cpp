@@ -70,44 +70,46 @@ TreeNode* sortedListToBST(ListNode* head, ListNode* tail) // recursively build h
     return root;
 }
 
-void printLevelOrder(TreeNode* root) // print tree in level-order format
+void printLevelOrder(TreeNode* root) // print tree in level-order (BFS) format like [0,-3,9,-10,null,5]
 {
-    if (root == nullptr)
+    if (root == nullptr) // empty tree edge case
     {
         cout << "[]" << endl;
         return;
     }
 
-    queue<TreeNode*> q;
+    queue<TreeNode*> q; // queue for Breadth-First Search (level by level)
     q.push(root);
 
     cout << "[";
-    bool first = true;
+    bool first = true; // tracks whether we are printing the first element (for comma formatting)
 
     while (!q.empty())
     {
         TreeNode* curr = q.front();
         q.pop();
 
-        if (!first)
+        if (!first) // print comma before every element except the first
         {
             cout << ",";
         }
         first = false;
 
-        if (curr != nullptr)
+        if (curr != nullptr) // valid node: print value and enqueue both children (even if null)
         {
             cout << curr->val;
             q.push(curr->left);
             q.push(curr->right);
         }
-        else
+        else // null placeholder node (keeps tree structure aligned)
         {
             cout << "null";
         }
 
-        bool hasNonNull = false; // check for trailing nulls
-        queue<TreeNode*> temp = q;
+        // Check if any real (non-null) nodes remain in the queue;
+        // if only nulls remain, stop early so trailing "null"s are not printed
+        bool hasNonNull = false;
+        queue<TreeNode*> temp = q; // copy queue so original q is not modified
         while (!temp.empty())
         {
             if (temp.front() != nullptr)
