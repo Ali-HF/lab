@@ -30,14 +30,16 @@ int main() {
    }
    cin>>k;
 
- vector<pair<double,int>> workers;
+ vector<pair<double,int>> workers; // (wage-to-quality ratio, quality)
 
  for(int i=0;i<n;i++){
+    // Minimum rate per unit quality needed to satisfy worker i
     double ratio = (double)wages[i]/quality[i];
     workers.push_back({ratio,quality[i]});
  }
+    // Sort by ratio ascending so any prefix can be paid at the current worker's ratio
     sort(workers.begin(), workers.end());
- priority_queue<int> pq;
+ priority_queue<int> pq; // max-heap to track and evict the largest quality among k chosen workers
  long long sum = 0;
  double ans = 1e18;
 
@@ -48,12 +50,13 @@ int main() {
     pq.push(q);
     sum += q;
 
-
+    // Keep only the k workers with the smallest quality to minimize total cost
     if(pq.size()>k){
         sum = sum - pq.top();
         pq.pop();
     }
     if(pq.size()==k){
+        // Paying all k workers at the current ratio satisfies their minimum wage expectations
         double cost = ratio*sum;
         ans = min(ans,cost);
     }

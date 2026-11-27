@@ -32,8 +32,8 @@ int main() {
 
     for (int i = 0; i <= n-k; i++) {
 
+        // Max-heap for the lower half and min-heap for the upper half of the window
         priority_queue<int> small;
-
         priority_queue<int, vector<int>, greater<int>> large;
 
         for (int j = i; j < i+k; j++) {
@@ -47,6 +47,7 @@ int main() {
                 large.push(x);
             }
 
+            // Rebalance heaps so small has at most one more element than large
             if (small.size() > large.size()+1) {
                 large.push(small.top());
                 small.pop();
@@ -59,6 +60,7 @@ int main() {
 
         double median;
 
+        // Odd window size: median is top of small; even: average of both tops
         if (k % 2 == 1) {
             median = small.top();
         }
