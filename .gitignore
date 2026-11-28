@@ -1,0 +1,7 @@
+# Compiled binaries & build artifacts
+*.exe
+*.out
+*.o
+*.obj
+a.out
+.vscode/
